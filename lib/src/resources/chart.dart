@@ -161,7 +161,9 @@ class ChartApi {
         options);
   }
 
-  /// Vedic graha drishti (planetary aspects) table.
+  /// Vedic graha drishti: the houses each planet aspects, and planet_aspects
+  /// with the angle and strength (virupas) of every graha's aspect on every
+  /// other planet.
   ///
   /// `GET /v1/chart/aspects`
   Future<T> aspects<T>({
@@ -301,7 +303,9 @@ class ChartApi {
     return _c.request<T>('/v1/chart/dignity', $q, options);
   }
 
-  /// Any divisional (varga) chart, e.g. D1, D9, D10, D60.
+  /// Any divisional (varga) chart, e.g. D1, D9, D10, D60, with each planet's
+  /// dignity. reference counts the houses from lagna (default), moon, sun or
+  /// karakamsha (D1: Karakamsha chakra, D9: Swamsha chakra).
   ///
   /// `GET /v1/chart/divisional/{varga}`
   Future<T> divisional<T>({
@@ -309,6 +313,7 @@ class ChartApi {
     required BirthInput birth,
     Ayanamsa? ayanamsa,
     HouseSystem? houseSystem,
+    String? reference,
     Lang? lang,
     RequestOptions? options,
   }) {
@@ -320,6 +325,7 @@ class ChartApi {
       ..put('lon', birth.lon)
       ..put('ayanamsa', ayanamsa?.wire)
       ..put('house_system', houseSystem?.wire)
+      ..put('reference', reference)
       ..put('lang', lang?.code)
       ..put('locale', lang?.code);
     return _c.request<T>(
@@ -572,12 +578,14 @@ class ChartApi {
   }
 
   /// Navamsa (D9) divisional chart — convenience alias for divisional('D9').
+  /// reference=karakamsha gives the Swamsha chakra.
   ///
   /// `GET /v1/chart/divisional/D9`
   Future<T> navamsa<T>({
     required BirthInput birth,
     Ayanamsa? ayanamsa,
     HouseSystem? houseSystem,
+    String? reference,
     Lang? lang,
     RequestOptions? options,
   }) {
@@ -589,6 +597,7 @@ class ChartApi {
       ..put('lon', birth.lon)
       ..put('ayanamsa', ayanamsa?.wire)
       ..put('house_system', houseSystem?.wire)
+      ..put('reference', reference)
       ..put('lang', lang?.code)
       ..put('locale', lang?.code);
     return _c.request<T>('/v1/chart/divisional/D9', $q, options);

@@ -147,6 +147,7 @@ final Map<String, Invoker> invokers = {
       birth: asBirth(i['birth'])!,
       ayanamsa: asAyanamsa(i['ayanamsa']),
       houseSystem: asHouseSystem(i['houseSystem']),
+      reference: asStr(i['reference']),
       lang: asLang(i['lang']),
       options: o),
   'chart.doshas': (c, i, [o]) => c.chart.doshas(
@@ -213,6 +214,7 @@ final Map<String, Invoker> invokers = {
       birth: asBirth(i['birth'])!,
       ayanamsa: asAyanamsa(i['ayanamsa']),
       houseSystem: asHouseSystem(i['houseSystem']),
+      reference: asStr(i['reference']),
       lang: asLang(i['lang']),
       options: o),
   'chart.planet': (c, i, [o]) => c.chart.planet(

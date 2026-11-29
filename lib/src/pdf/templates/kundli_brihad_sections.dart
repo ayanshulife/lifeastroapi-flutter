@@ -183,7 +183,8 @@ const _planetNameToEn = {
   'केतू': 'Ketu',
 };
 
-/// Builds the chart planets from `{name, house, retro}` rows, labelled for
+/// Builds the chart planets from `{name, house, retro, combust, vargottama,
+/// dignity}` rows, labelled for
 /// the locale.
 List<ChartPlanet> _chartPlanets(List<Object?> rows, String locale) {
   final labels = planetLabelsFor(locale);
@@ -202,6 +203,9 @@ List<ChartPlanet> _chartPlanets(List<Object?> rows, String locale) {
       label: lbl!,
       house: r['house'],
       retro: r['retro'],
+      combust: r['combust'],
+      vargottama: r['vargottama'],
+      dignity: r['dignity'],
       color: planetColors[key],
     ));
   }
@@ -1103,3 +1107,10 @@ BrihadDeepBlocks brihadDeepBlocks(BrihadLabel label, Map<String, Object?> d,
       varshaphal: _renderVarshaphal(label, d['varshaphal'], locale),
       mudda: _renderMuddaTimeline(label, d['mudda_timeline'], locale),
     );
+
+/// One line under a chart explaining its symbols (`''` when the label is
+/// missing).
+String chartLegend(String? text) {
+  if (!truthy(text)) return '';
+  return '<div class="chart-legend" style="text-align:center;font-size:8.5pt;color:#5a5a5a;margin:1mm 0 2mm;">${esc(text)}</div>';
+}

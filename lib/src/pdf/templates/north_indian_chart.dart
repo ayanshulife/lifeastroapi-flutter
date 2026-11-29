@@ -19,6 +19,9 @@ class ChartPlanet {
     required this.label,
     required this.house,
     this.retro,
+    this.combust,
+    this.vargottama,
+    this.dignity,
     this.color,
   });
 
@@ -28,11 +31,35 @@ class ChartPlanet {
   /// House 1..12, as given in the report JSON (compared as a JS number).
   final Object? house;
 
-  /// Retrograde flag (not drawn differently).
+  /// Retrograde flag, drawn as `*`.
   final Object? retro;
+
+  /// Combust flag, drawn as `^`.
+  final Object? combust;
+
+  /// Vargottama flag, drawn as `□`.
+  final Object? vargottama;
+
+  /// Dignity code from the API: exalted / debilitated / own_sign / ...
+  final Object? dignity;
 
   /// Optional per-planet colour.
   final String? color;
+}
+
+/// Chart symbols after a planet label: `*` retrograde, `^` combust,
+/// `□` vargottama, `↑` exalted, `↓` debilitated.
+String chartSymbols(ChartPlanet p) {
+  var s = '';
+  if (truthy(p.retro)) s += '*';
+  if (truthy(p.combust)) s += '^';
+  if (truthy(p.vargottama)) s += '□';
+  if (p.dignity == 'exalted') {
+    s += '↑';
+  } else if (p.dignity == 'debilitated') {
+    s += '↓';
+  }
+  return s;
 }
 
 /// House cell centres for a 100x100 viewBox. The same centre is used for the
@@ -295,8 +322,7 @@ String northIndianChartSvg({
       next = end;
       if (row.isEmpty) continue;
       final text = [
-        for (final p in row)
-          '<tspan fill="${p.color ?? '#1a2a6c'}">${esc(p.label)}</tspan>',
+        for (final p in row) _planetTspan(p),
       ].join('<tspan> </tspan>');
       planetsSvg.write(
           '<text x="${_svgNumber(cx + inward * dx)}" y="${_svgNumber(cy + dy)}" font-size="$size" font-weight="bold" text-anchor="middle" dominant-baseline="middle">$text</text>');
@@ -497,4 +523,11 @@ Map<String, String> planetLabelsFor(String? locale) {
     default:
       return planetLabelsEn;
   }
+}
+
+String _planetTspan(ChartPlanet p) {
+  final sym = chartSymbols(p);
+  final symSvg =
+      sym.isNotEmpty ? '<tspan font-size="125%">${esc(sym)}</tspan>' : '';
+  return '<tspan fill="${p.color ?? '#1a2a6c'}">${esc(p.label)}$symSvg</tspan>';
 }
