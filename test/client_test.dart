@@ -1149,8 +1149,12 @@ void main() {
         (
           '/v1/chart/kundli-facts',
           (c) => c.chart.kundliFacts(
-              birth: birth, vargas: 'D9,D10', include: 'all', gender: 'male'),
-          {'vargas': 'D9,D10', 'include': 'all', 'gender': 'male'}
+              birth: birth,
+              vargas: 'D9,D10',
+              include: 'varga_charts',
+              gender: 'male',
+              reference: 'moon'),
+          {'vargas': 'D9,D10', 'include': 'varga_charts', 'gender': 'male', 'reference': 'moon'}
         ),
         (
           '/v1/chart/yogas',

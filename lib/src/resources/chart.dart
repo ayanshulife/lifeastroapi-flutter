@@ -522,10 +522,13 @@ class ChartApi {
   /// houses with sign, lord, SAV bindus, bhava bala, occupants and aspecting
   /// planets; Jaimini chara karakas; avakhada. vargas: comma list (default D9,
   /// max 16, D1 rejected). include: shadbala, bhavabala, ashtakvarga, aspects,
-  /// avastha, karakas, avakhada, yogas or all (default all but yogas). gender
-  /// narrows Mahabhagya. Ids only, no text: planets sun..ketu, sign_index
-  /// 0-based (Aries=0), house 1-based whole-sign from the lagna, nakshatra
-  /// index 0-based (Ashwini=0). Anything not computable is in skipped.
+  /// avastha, karakas, avakhada, yogas, varga_charts or all (default excludes
+  /// yogas and varga_charts). Request include=varga_charts with vargas=D9,D10
+  /// to bundle complete charts. reference selects lagna (default), moon, sun or
+  /// karakamsha for the bundled charts only. gender narrows Mahabhagya. Ids
+  /// only, no text: planets sun..ketu, sign_index 0-based (Aries=0), house
+  /// 1-based whole-sign from the lagna, nakshatra index 0-based (Ashwini=0).
+  /// Anything not computable is in skipped.
   ///
   /// `GET /v1/chart/kundli-facts`
   Future<T> kundliFacts<T>({
@@ -535,6 +538,7 @@ class ChartApi {
     String? vargas,
     String? include,
     String? gender,
+    String? reference,
     Lang? lang,
     RequestOptions? options,
   }) {
@@ -549,6 +553,7 @@ class ChartApi {
       ..put('vargas', vargas)
       ..put('include', include)
       ..put('gender', gender)
+      ..put('reference', reference)
       ..put('lang', lang?.code)
       ..put('locale', lang?.code);
     return _c.request<T>('/v1/chart/kundli-facts', $q, options);

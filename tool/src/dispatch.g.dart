@@ -202,6 +202,7 @@ final Map<String, Invoker> invokers = {
       vargas: asStr(i['vargas']),
       include: asStr(i['include']),
       gender: asStr(i['gender']),
+      reference: asStr(i['reference']),
       lang: asLang(i['lang']),
       options: o),
   'chart.nakshatra': (c, i, [o]) => c.chart.nakshatra(
